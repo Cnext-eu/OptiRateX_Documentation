@@ -1,13 +1,8 @@
-# <img src="OptiRateX_End_User_Training.assets/jira-logo-scaled.png" alt="Manuport Logistics" width="210" style="float:left; margin:0 28px 12px 0;">Training Guide for OptiRateX
+# Training Guide for OptiRateX
 
-Co-created with <img src="OptiRateX_End_User_Training.assets/kairos-logo-blue.png" alt="karios" width="100" style="margin:0 5px 5px 0;">by <img src="OptiRateX_End_User_Training.assets/cnext-logo.png" alt="CNEXT" width="100" style="margin:0 10px 5px 0;"> **For review 18th November 2026** 
-
-## Headlines
-
-* [Best Practices](#Best Practices)
-* [Buy Rate Configuration](#Buy Rate Configuration)
-* [Buy Rate Ingestion & Updating](#Buy Rate Ingestion & Updating)
-* [Buy Rate Search & Comparison](#Buy Rate Search & Comparison)
+| Version | Date | Status |
+| ------- | ---- | ------ |
+| 0.3 | 23/11/26 | Draft, for review |
 
 ## Introduction
 
@@ -145,7 +140,9 @@ After this chapter you are able to:
 #### Steps
 
 ```mermaid
+
 flowchart LR
+
     A[Know the<br>sheet layout] --> B[Write<br>structure hints]
     B --> C[Answer AI<br>questions]
     C --> D[Read the<br>reasoning]
@@ -154,6 +151,7 @@ flowchart LR
     F --> G[Rerun<br>with rules]
     G --> D
     E -- Yes --> H[Save<br>configuration]
+
 ```
 
 1. **Prepare.** Open the supplier file first. Note on which sheet and rows the rates and surcharges are, which columns match which drivers, and what is valid for all rates (currency, validity, commodity).
