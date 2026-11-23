@@ -1,0 +1,41 @@
+@startgantt
+title OptiRateX – Go-Live Phase 1 BIG
+
+' Assumptions (draft 19 Nov 2026):
+' - UAT = 10 working days (Delivery Plan, Acceptance Procedure), Mon 23 Nov – Fri 4 Dec
+' - PROD environment is built in the same period as UAT
+' - Planned Go-Live 18 Dec, leaving a buffer before the deadline of 31 Dec
+
+Project starts 2026-11-19
+saturday are closed
+sunday are closed
+2026-12-25 is closed
+today is 2026-11-19 and is colored in #FFE699
+
+-- Preparation --
+[Prepare UAT: scenarios, testers, hide out-of-scope features (ORX-71)] as [PREP] starts 2026-11-19 and ends 2026-11-20
+
+-- User Acceptance Testing --
+[UAT by MPL SMEs: Procurement, Sales, Ops] as [UAT] starts 2026-11-23 and ends 2026-12-04
+[UAT] is colored in LightBlue/Blue
+[Bug fixing (CNEXT)] as [FIX] starts 2026-11-23 and ends 2026-12-11
+[Regression test and sign-off] as [REG] starts 2026-12-07 and ends 2026-12-09
+[UAT accepted] happens at [REG]'s end
+
+-- Production environment --
+[Set up PROD on MPL Azure (ORX-14, ORX-100)] as [PRD] starts 2026-11-23 and ends 2026-12-04
+[PRD] is colored in LightGreen/Green
+[Azure Entra ID SSO (ORX-66)] as [SSO] starts 2026-11-23 and ends 2026-12-04
+[User access provisioning (ORX-15)] as [USR] starts 2026-11-30 and ends 2026-12-04
+[PROD smoke test] as [SMOKE] starts 2026-12-07 and ends 2026-12-08
+[PROD ready] happens at [SMOKE]'s end
+
+-- Go-Live --
+[Initial upload BIG rate sheets in PROD (ORX-98)] as [LOAD] starts 2026-12-10 and ends 2026-12-16
+[End user training (ORX-19)] as [TRAIN] starts 2026-12-14 and ends 2026-12-17
+[Go-Live Phase 1 BIG] happens 2026-12-18
+[Hypercare] as [CARE] starts 2026-12-21 and ends 2026-12-31
+[CARE] is colored in #EDEDED/Gray
+[Deadline Phase 1] happens 2026-12-31
+
+@endgantt

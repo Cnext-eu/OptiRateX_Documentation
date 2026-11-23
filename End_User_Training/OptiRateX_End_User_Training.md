@@ -1,9 +1,10 @@
 # <img src="OptiRateX_End_User_Training.assets/jira-logo-scaled.png" alt="Manuport Logistics" width="210" style="float:left; margin:0 28px 12px 0;">Training Guide for OptiRateX
 
-Co-created with <img src="OptiRateX_End_User_Training.assets/kairos-logo-blue.png" alt="karios" width="100" style="margin:0 5px 5px 0;">by <img src="OptiRateX_End_User_Training.assets/cnext-logo.png" alt="CNEXT" width="100" style="margin:0 10px 5px 0;"> **Draft of 16th November 2026** 
+Co-created with <img src="OptiRateX_End_User_Training.assets/kairos-logo-blue.png" alt="karios" width="100" style="margin:0 5px 5px 0;">by <img src="OptiRateX_End_User_Training.assets/cnext-logo.png" alt="CNEXT" width="100" style="margin:0 10px 5px 0;"> **For review 18th November 2026** 
 
 ## Headlines
 
+* [Best Practices](#Best Practices)
 * [Buy Rate Configuration](#Buy Rate Configuration)
 * [Buy Rate Ingestion & Updating](#Buy Rate Ingestion & Updating)
 * [Buy Rate Search & Comparison](#Buy Rate Search & Comparison)
@@ -47,9 +48,11 @@ C4Context
 
     }
 
+    Rel(ADMIN, OrxIngest, "")
     Rel(ADMIN, OrxConfig, "")
     Rel(PROC, OrxIngest, "")
     Rel(SALES, OrxSearch, "")
+    Rel(SALES, OrxIngest, "")
     Rel(OPS, OrxSearch, "")
 
 ```
@@ -59,7 +62,7 @@ C4Context
 | Role in this manual | What you do in OptiRateX | Main menu items |
 | ------------------- | ------------------------ | --------------- |
 | `Pricing Administrator` | Define services, drivers, vocabulary and surcharge rules | Configuration |
-| `Procurement` | Import, review, publish and update buy rates | Rate Sheets, Rate state, Surcharge Updates, Import Configs, Import Audits |
+| `Procurement` | Review, publish and update buy rates | Rate Sheets, Rate state, Surcharge Updates, Import Configs, Import Audits |
 | `Sales` | Look up and compare buy rates, build a basket | Rate Lookup, Shopping Basket, Shared links |
 | `Operations` | Look up the valid buy rate for a shipment | Rate Lookup |
 
@@ -90,6 +93,96 @@ The top bar has a button to collapse the sidebar and a light/dark mode switch. A
 | FAK | Freight All Kinds: a flat rate regardless of cargo type. |
 | Spot rate | Current market rate, not contracted. |
 | Draft / Published | A draft rate awaits review. A published rate is approved and visible in Rate Lookup. |
+
+## Best Practices
+
+### Optimizing your Prompt to Ingest and Update
+
+**Roles:** `Pricing Administrator` `Procurement`
+
+**Menu**: 
+
+- Rate Sheets > Import Excel (Structure hints, Extraction rules)
+- Surcharge Updates > AI rules
+- Configuration > AI Preferences
+
+> [!WARNING]
+> AI generated section, will be reviewed by Peter Van Kerkhove
+
+The AI in OptiRateX reads a supplier document the way a new colleague would. It knows the service definition, the drivers, the Manuport vocabulary and the charge codes. It does not know what only Procurement knows: which sheet is the real one, what a supplier's abbreviation means, or which surcharge applies to which origins. A good prompt adds that knowledge once. A saved configuration then reuses it, so the next sheet from the same supplier needs no prompting.
+
+You give the AI instructions in four places. Each has its own purpose:
+
+| Where                                                 | When it is used                                              | Use it for                                                   |
+| ----------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| **Structure hints** (Setup)                           | Before the analysis, only when the AI analyses the file from scratch | The layout of the file: where the rates are and what to skip |
+| **Chat panel** (human-in-the-loop)                    | During the analysis, when the AI asks a question             | Answering one ambiguity in this file                         |
+| **Extraction rules** (Review)                         | After the analysis, with **Rerun with rules**                | Correcting the result; rules are kept in the saved configuration |
+| **AI rules** (Surcharge Updates) / **AI Preferences** | Every time, for that supplier or process                     | Standing knowledge on how a supplier writes its notices      |
+
+#### Training objectives
+
+After this chapter you are able to:
+
+- choose the right place for an instruction: structure hint, chat answer, extraction rule or AI rule;
+- write a structure hint that points the AI to the right rows, sheets and columns;
+- answer the AI's clarifying questions so that the answer also works for next month's sheet;
+- turn a correction into an extraction rule that can be reused;
+- read the AI's reasoning to check that it understood the sheet;
+- save a configuration so that the prompting effort for a supplier template is spent only once.
+
+#### The golden rules of a good prompt
+
+1. **Use the terms of OptiRateX.** Use the driver names and codes (POL, POD, CONTAINER), the service names and the standard charge codes (BAF, THC, EU ETS). The AI maps your words directly onto the service definition.
+2. **Be explicit about location.** Name the sheet, the rows, the column header or the text marker. "Rates are on sheet *Rate sheet*, rows 7–71" works better than "the rates are further down".
+3. **One rule, one effect.** Each extraction rule does one thing: skip, set a value, split or map. Small rules are easier to check, edit and reuse.
+4. **Say what, not how.** Describe the outcome you want, e.g. "Set isConditional to true on all EU ETS lines". Don't describe the steps the AI has to take.
+5. **Name every variant.** If a surcharge exists in several versions (e.g. *EU ETS* EUR 68/TEU and *EU ETS Cambodia* EUR 79/TEU), the rule must name each of them. Otherwise some lines are missed.
+6. **Give the business reason when a value needs background knowledge.** For example: "*Pusher* and *Self-propelled* are barge types, not suppliers. Map them to the barge type driver."
+7. **Write for the next sheet, not just this one.** Use headers and markers, not fixed row numbers, when the supplier changes the number of rows every month: "Start after the row that contains *Origin*", not "start at row 12".
+8. **Keep the source text.** Don't ask the AI to overwrite a field that holds the original supplier text. Ask it to add your interpretation next to that text, so Source Tracking stays intact.
+
+#### Steps
+
+```mermaid
+flowchart LR
+    A[Know the<br>sheet layout] --> B[Write<br>structure hints]
+    B --> C[Answer AI<br>questions]
+    C --> D[Read the<br>reasoning]
+    D --> E{Result<br>correct?}
+    E -- No --> F[Add extraction<br>rule]
+    F --> G[Rerun<br>with rules]
+    G --> D
+    E -- Yes --> H[Save<br>configuration]
+```
+
+1. **Prepare.** Open the supplier file first. Note on which sheet and rows the rates and surcharges are, which columns match which drivers, and what is valid for all rates (currency, validity, commodity).
+2. **Structure hints.** Turn on **Enable human-in-the-loop** and enter only the layout facts the AI can't easily see. Leave the hints empty for a clean, simple sheet.
+3. **Answer questions.** When the AI pauses, answer in the chat panel briefly and give the general rule, not just this one case. Example: "Yes, *incl.* in the surcharge column means the surcharge is included in the base rate, for every line."
+4. **Read the reasoning.** Check the summary the AI writes when the analysis is complete. The reasoning panel shows the rows used, number of rates, currency, POD, validity and the surcharge block. If one of these is wrong, the extraction is wrong.
+5. **Correct with extraction rules.** Under **Extraction rules**, type one rule per correction and click **Add**. When the AI suggests a rule (marked *AI* in the Source column), read it before you add it. Then click **Rerun with rules**.
+6. **Check the counts.** Compare the number of rates and surcharges with the source file. The AI reports counts, e.g. "86 + 2 = 88". Check that every line is covered.
+7. **Save.** Under **Import options**, tick **Save configuration for future imports** before you confirm. Next month, keep **Use saved config** on and the profile on "Auto".
+8. **When the layout changes**, don't start over. Turn on **Use AI to adjust the saved logic**, so the AI adapts the saved configuration and keeps your rules.
+
+#### Examples
+
+| Purpose                     | Weak prompt             | Good prompt                                                  |
+| --------------------------- | ----------------------- | ------------------------------------------------------------ |
+| Structure hint              | "Import the rates."     | "Rates are on sheet *Rate sheet*, one row per lane, with a 20' and 40' price column. Surcharges are in the block below the heading *VATOS surcharges* and apply to all rates. Ignore sheet *Index*." |
+| Skip rows                   | "Skip the headers."     | "Rows where column A starts with * are section headers. Skip them." |
+| Validity                    | "Dates are at the top." | "Validity for all rates is the period in cell B3 (e.g. 16 Aug 2026 – 31 Aug 2026)." |
+| Conditional surcharge       | "ETS is conditional."   | "Set isConditional to true on all EU ETS lines, covering both codes *EU ETS* (EUR 68/TEU) and *EU ETS Cambodia* (EUR 79/TEU). Keep the amounts as extracted." |
+| Scope of a surcharge        | "Not for China."        | "EU ETS does not apply to China PRC, China S.PRC and Hong Kong. Do not create an EU ETS line for these origins." |
+| Background knowledge        | "Fix the barge column." | "Column *Type* holds barge types (Pusher, Self-propelled), not supplier names. Map it to the barge type driver." |
+| Surcharge update (AI rules) | "Read the BAF mail."    | "This supplier announces BAF per trade lane in a table titled *Bunker adjustment*. The amount is per TEU in USD and is valid from the first day of the month in the subject line." |
+
+#### Desired Outcomes
+
+- A known supplier template is imported with its saved configuration and no new prompting.
+- The AI asks fewer questions with every import from the same supplier, because the answers are captured as rules.
+- Corrections are made in rules, not by editing rates one at a time after import.
+- Rate update cycle time under 30 minutes, from ingestion to live.
 
 ## Buy Rate Configuration
 
@@ -229,7 +322,7 @@ A driver has a Code, Name, Type (String, Number or Boolean) and Description. Mai
 - The drivers of a service match the columns of the supplier rate sheets, so the AI import maps them without questions.
 - Location drivers use LOCODE, so "Antwerp", "ANTWERPEN" and "BEANR" end up as the same value.
 
-### Vocabulary for ManuPort Logistic
+### Vocabulary for ManuPort Logistics
 
 **Menu:** Configuration > Vocabularies
 
@@ -265,9 +358,11 @@ Entries are grouped per service and driver. In DEV: SEA FCL / CONTAINER (7), SEA
 
 ## Buy Rate Ingestion & Updating
 
-**Roles:** `Procurement` `Pricing Administrator`  
+**Roles:** `Pricing Administrator` and `Procurement` depending on Use Case 
 
 ### Smart AI Import
+
+**Role:** `Pricing Administrator` 
 
 **Menu:** Rate Sheets > Import Excel, or Import Configs > + New import
 
@@ -352,7 +447,9 @@ flowchart LR
 
 **[To confirm]** XML ingestion from TenderEasy is a Phase 1 item in the Delivery Plan, while Jira moved the build to Phase 2 (ORX-104) and keeps only the analysis in Phase 1 (ORX-3). The manual does not describe XML import until this is settled. Auto-approval of rates ingested by Sales (ORX-1) is not visible in DEV.
 
-### Buy Rate Sheets
+### Buy Rate Sheets with Manual Approval
+
+**Role:** `Procurement` 
 
 **Menu:** Rate Sheets
 
@@ -401,6 +498,8 @@ After this chapter you are able to:
 
 ### Buy Rate State
 
+**Role:** `Procurement` 
+
 **Menu:** Rate state
 
 Shows the published rates and surcharges that stop being covered soon and have no published replacement yet.
@@ -433,6 +532,8 @@ After this chapter you are able to:
 
 ### Import Audit Log
 
+**Roles:** `Procurement` `Pricing Admin` 
+
 **Menu:** Import Audits
 
 Read-only list of every import: Date, File, Supplier / Tender / NAC, Service, Results (e.g. "+266 created", "Warnings") and Imported By.
@@ -464,6 +565,8 @@ The separate **Rate Audit** screen lists every manual and system change to a sin
 
 ### Saved Import Configurations
 
+**Roles:** `Procurement` `Pricing Admin` 
+
 **Menu:** Import Configs
 
 A saved import configuration is a reusable extraction profile for one supplier (or tender), service and file type. A supplier can have several active profiles per service and file type.
@@ -488,6 +591,8 @@ A saved import configuration is a reusable extraction profile for one supplier (
 - The prompting effort for a supplier template is spent once (ORX-74).
 
 ### Surcharge Updates
+
+**Role:** `Procurement`
 
 **Menu:** Surcharge Updates
 
