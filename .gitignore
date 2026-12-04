@@ -1,4 +1,5 @@
 *.html
- *.pdf
- *.doc
- *.docx
+*.pdf
+*.doc
+*.docx
+*.bak

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archimate:model xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:archimate="http://www.archimatetool.com/archimate" name="MPL" id="id-7ad6d707402a4527b19e460be0c46fe0" version="5.0.0">
+  <folder name="Strategy" id="id-0c4ec645d72c4ed2bff464fa0a28a415" type="strategy">
+    <element xsi:type="archimate:Capability" name="Buy Rate Mgmt." id="id-d450c0aec9f54f588571ac29528760d9"/>
+  </folder>
+  <folder name="Business" id="id-8645afa32bd2492bb133169b49241deb" type="business">
+    <element xsi:type="archimate:BusinessActor" name="Back Office" id="id-647a90223afd4894bdfcc3a5e92ab949"/>
+    <element xsi:type="archimate:BusinessActor" name="Procurement" id="id-b7995f2dd761490a8170703b28ae58da"/>
+    <element xsi:type="archimate:BusinessFunction" name="Buy Rate Ingest &amp; Updates" id="id-781e14dfcd9449b48df9e75155a39e20"/>
+  </folder>
+  <folder name="Application" id="id-023051a8eb0c42839b99c46452b68715" type="application">
+    <element xsi:type="archimate:ApplicationComponent" name="Buy Rate Admin Portal" id="id-92aef0057cae499ba5e12b0818654dca"/>
+    <element xsi:type="archimate:DataObject" name="MPL Rate Mgmt. Database" id="id-4e268fdb1fd1473990921b9b42ab1a8e"/>
+    <element xsi:type="archimate:ApplicationFunction" name="Ingestion" id="id-0d74a81f38d746b38c8a74e6b405344c"/>
+  </folder>
+  <folder name="Technology &amp; Physical" id="id-57e3f13d2dc648399d6e2e90d34fced4" type="technology">
+    <element xsi:type="archimate:TechnologyService" name="Claude" id="id-816d23c855194906935357f9e2707aba"/>
+  </folder>
+  <folder name="Motivation" id="id-46db0439da004c0eb40c359455a9d8ec" type="motivation">
+    <element xsi:type="archimate:Principle" name="In case of dispute, Procurement decides on Cost Rate Configuration " id="id-0cd5b127db9447caa44c5b909e71182c">
+      <documentation>Stated by Wouter in December 2026</documentation>
+    </element>
+  </folder>
+  <folder name="Implementation &amp; Migration" id="id-e6e328b3afe34e69a7a9e681e78e3042" type="implementation_migration"/>
+  <folder name="Other" id="id-86626afdd9cf4d689eface26e074c50a" type="other"/>
+  <folder name="Relations" id="id-a0dbe6fc3ad3495191d788c2ebe609c4" type="relations">
+    <element xsi:type="archimate:RealizationRelationship" name="Part of" id="id-993d735a6edb4e3a81f710118c26cc39" source="id-781e14dfcd9449b48df9e75155a39e20" target="id-d450c0aec9f54f588571ac29528760d9"/>
+    <element xsi:type="archimate:RealizationRelationship" id="id-0d15b36d57574aeabf1d289a873e648b" source="id-92aef0057cae499ba5e12b0818654dca" target="id-781e14dfcd9449b48df9e75155a39e20"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-70ecffa0760148b2b9d38d39610b5ae7" source="id-b7995f2dd761490a8170703b28ae58da" target="id-92aef0057cae499ba5e12b0818654dca"/>
+    <element xsi:type="archimate:ServingRelationship" name="Buy Rate Search / Comparison Portal" id="id-a15bf76eeb744af59113a13f3cf1d0a4" source="id-92aef0057cae499ba5e12b0818654dca" target="id-b7995f2dd761490a8170703b28ae58da"/>
+    <element xsi:type="archimate:ServingRelationship" name="Manual updates &amp; corrections" id="id-91a4dd2b3cd14ff6a549505fcfd08366" source="id-92aef0057cae499ba5e12b0818654dca" target="id-647a90223afd4894bdfcc3a5e92ab949"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-8eadd6526ef34451acf14efe40b74092" source="id-92aef0057cae499ba5e12b0818654dca" target="id-4e268fdb1fd1473990921b9b42ab1a8e"/>
+    <element xsi:type="archimate:AccessRelationship" id="id-83cc6dd4bbf2431b86a4d84b85bcabbf" source="id-0d74a81f38d746b38c8a74e6b405344c" target="id-4e268fdb1fd1473990921b9b42ab1a8e"/>
+    <element xsi:type="archimate:ServingRelationship" id="id-e9f07e0d6a7b450a85f50c22888d667f" source="id-816d23c855194906935357f9e2707aba" target="id-0d74a81f38d746b38c8a74e6b405344c"/>
+  </folder>
+  <folder name="Views" id="id-79559bf5b20c44aebeb275b893600f21" type="diagrams">
+    <folder name="Solutions" id="id-006855566b774418928cde1c94583cca">
+      <folder name="OptiRateX" id="id-c0c3aa0ab4ab4b1395829044a24eea07">
+        <folder name="Business" id="id-eed2524e936149ed986cfefd74e9265b">
+          <element xsi:type="archimate:ArchimateDiagramModel" name="Solution Principles" id="id-92e0eca2a7444ec59db67bc320c42d44">
+            <child xsi:type="archimate:DiagramObject" id="id-7386609b1ef84d268c2f59b86b691480" archimateElement="id-0cd5b127db9447caa44c5b909e71182c">
+              <bounds x="60" y="84" width="159" height="77"/>
+            </child>
+          </element>
+        </folder>
+        <folder name="Application" id="id-5d89fd4501f749a29bf64c1b193d312f">
+          <element xsi:type="archimate:ArchimateDiagramModel" name="OpenRateX" id="id-861d50d5a07d4ea7ab4a43ccd765b60e">
+            <child xsi:type="archimate:DiagramObject" id="id-1a9a205007d74a0baf041ad4f7df6527" targetConnections="id-418547c82ceb4ae19ef846c77e431eb0" archimateElement="id-647a90223afd4894bdfcc3a5e92ab949" type="1">
+              <bounds x="468" y="42" width="120" height="55"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-90c417b986e64578a168ac88c13d5f9f" targetConnections="id-ed6c7da0d5544be991095c3abe22d5ec" archimateElement="id-b7995f2dd761490a8170703b28ae58da" type="1">
+              <bounds x="708" y="144" width="120" height="55"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-bbb9471ff5ca455c888761dab7314f91" targetConnections="id-53c59d1ea0ff43e68e8afa9beef23265" archimateElement="id-d450c0aec9f54f588571ac29528760d9">
+              <bounds x="276" y="-12" width="120" height="55"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-8c481d24b64048c7b6fdfaabe8ce8244" targetConnections="id-585fcf86ecbc402e808e8f4051924a78" archimateElement="id-781e14dfcd9449b48df9e75155a39e20">
+              <bounds x="276" y="180" width="120" height="55"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-53c59d1ea0ff43e68e8afa9beef23265" source="id-8c481d24b64048c7b6fdfaabe8ce8244" target="id-bbb9471ff5ca455c888761dab7314f91" archimateRelationship="id-993d735a6edb4e3a81f710118c26cc39"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-5ecb1e1bf90649f09eac5c654175f39d" archimateElement="id-92aef0057cae499ba5e12b0818654dca">
+              <bounds x="456" y="300" width="120" height="55"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-585fcf86ecbc402e808e8f4051924a78" source="id-5ecb1e1bf90649f09eac5c654175f39d" target="id-8c481d24b64048c7b6fdfaabe8ce8244" archimateRelationship="id-0d15b36d57574aeabf1d289a873e648b"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-ed6c7da0d5544be991095c3abe22d5ec" source="id-5ecb1e1bf90649f09eac5c654175f39d" target="id-90c417b986e64578a168ac88c13d5f9f" archimateRelationship="id-a15bf76eeb744af59113a13f3cf1d0a4"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-418547c82ceb4ae19ef846c77e431eb0" source="id-5ecb1e1bf90649f09eac5c654175f39d" target="id-1a9a205007d74a0baf041ad4f7df6527" archimateRelationship="id-91a4dd2b3cd14ff6a549505fcfd08366"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-f64de7ecc678438bb7ef55fa7a15e6a9" source="id-5ecb1e1bf90649f09eac5c654175f39d" target="id-29f543d1883e4a42b34f7e0c315517b6" archimateRelationship="id-8eadd6526ef34451acf14efe40b74092"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-29f543d1883e4a42b34f7e0c315517b6" targetConnections="id-f64de7ecc678438bb7ef55fa7a15e6a9 id-a86867a67afc4f16b7d4fa241597feff" archimateElement="id-4e268fdb1fd1473990921b9b42ab1a8e">
+              <bounds x="456" y="396" width="120" height="55"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-e1520db66a914be2ae59f8efef699ac6" archimateElement="id-816d23c855194906935357f9e2707aba">
+              <bounds x="456" y="588" width="120" height="55"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-422c4e4831cf47d7ab0c8beac03a8aec" source="id-e1520db66a914be2ae59f8efef699ac6" target="id-0663ffed1b76478182bd06c59800f9f4" archimateRelationship="id-e9f07e0d6a7b450a85f50c22888d667f"/>
+            </child>
+            <child xsi:type="archimate:DiagramObject" id="id-0663ffed1b76478182bd06c59800f9f4" targetConnections="id-422c4e4831cf47d7ab0c8beac03a8aec" archimateElement="id-0d74a81f38d746b38c8a74e6b405344c">
+              <bounds x="456" y="492" width="120" height="55"/>
+              <sourceConnection xsi:type="archimate:Connection" id="id-a86867a67afc4f16b7d4fa241597feff" source="id-0663ffed1b76478182bd06c59800f9f4" target="id-29f543d1883e4a42b34f7e0c315517b6" archimateRelationship="id-83cc6dd4bbf2431b86a4d84b85bcabbf"/>
+            </child>
+          </element>
+        </folder>
+      </folder>
+    </folder>
+  </folder>
+</archimate:model>
